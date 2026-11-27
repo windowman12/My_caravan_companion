@@ -9,7 +9,7 @@
   "description": "Your private offline touring caravan campsite and pitch logbook.",
   "icons": [
   {
-    "src": "icon-192.png",
+    "src": "caravan-icon.192.png",
     "sizes": "192x192",
     "type": "image/png"
   },
