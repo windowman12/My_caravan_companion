@@ -1,10 +1,10 @@
 {
   "name": "My Caravan Companion",
   "short_name": "Caravan Logbook",
-  "start_url": "./index.html",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f4f3ec",
   "theme_color": "#173f35",
-  "description": "Your private offline touring caravan campsite and pitch logbook.",
-  "icons": []
+  "description": "Your private offline touring caravan campsite and pitch logbook."
 }

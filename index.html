@@ -1,103 +1,65 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173f35">
-<meta name="description" content="Your private offline touring caravan campsite and pitch logbook.">
-<link rel="manifest" href="manifest.json">
-<title>My Caravan Companion</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f35"><meta name="description" content="Your private offline touring caravan campsite and pitch logbook.">
+<link rel="manifest" href="manifest.json"><title>My Caravan Companion</title>
 <style>
-:root{--green:#173f35;--green2:#245b4c;--cream:#f4f3ec;--paper:#fff;--ink:#20302b;--muted:#66746e;--line:#dce3dd;--gold:#d9a441}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:var(--green);color:white;padding:24px 18px 20px}header .wrap,main{max-width:760px;margin:auto}
-.brand{font-size:12px;letter-spacing:.13em;text-transform:uppercase;opacity:.8}h1{font-size:26px;margin:6px 0 4px}header p{margin:0;color:#d8e6df;font-size:14px}
-main{padding:16px 14px 42px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}.stat,.panel,.visit{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:14px}.stat strong{display:block;font-size:24px;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}
-nav{display:flex;gap:8px;margin:14px 0}button,.button{border:0;border-radius:10px;padding:12px 15px;font:600 14px system-ui;cursor:pointer;background:var(--green);color:white}.tab{flex:1;background:#e3e9e3;color:var(--green)}.tab.active{background:var(--green);color:white}.secondary{background:#e8eee9;color:var(--green)}.danger{background:#fff0ed;color:#9b3427}.full{width:100%}
-h2{font-size:18px;margin:0 0 13px}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd6ce;border-radius:9px;padding:11px;background:#fff;color:var(--ink);font:15px system-ui}.field textarea{min-height:85px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:12px;color:var(--muted);line-height:1.45}.hidden{display:none!important}.visit{margin:10px 0}.visit h3{margin:0;font-size:17px}.visit .sub{color:var(--muted);font-size:13px;margin:3px 0 10px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:#edf2ed;color:#315447;border-radius:30px;padding:5px 9px;font-size:12px}.visit p{font-size:14px;white-space:pre-wrap}.actions{display:flex;gap:8px;margin-top:12px}.actions button{padding:9px 11px}.empty{text-align:center;padding:30px 12px;color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar button{flex:1}.required{color:#a13b2e}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
-@media(max-width:460px){.two{grid-template-columns:1fr 1fr}.stat{padding:11px}.stat strong{font-size:21px}}
-</style>
-</head>
+:root{--green:#173f35;--cream:#f4f3ec;--paper:#fff;--ink:#20302b;--muted:#66746e;--line:#dce3dd;--gold:#d9a441}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}header{background:var(--green);color:white;padding:22px 18px}header .wrap,main{max-width:760px;margin:auto}.brand{font-size:12px;letter-spacing:.13em;text-transform:uppercase;opacity:.8}h1{font-size:25px;margin:6px 0 4px}header p{margin:0;color:#d8e6df;font-size:14px}main{padding:15px 13px 40px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat,.panel,.visit{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px}.stat strong{display:block;font-size:23px;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}nav{display:flex;gap:7px;margin:12px 0;flex-wrap:wrap}button{border:0;border-radius:10px;padding:11px 13px;font:600 14px system-ui;cursor:pointer;background:var(--green);color:white}.tab{flex:1;background:#e3e9e3;color:var(--green);min-width:90px}.tab.active{background:var(--green);color:white}.secondary{background:#e8eee9;color:var(--green)}.danger{background:#fff0ed;color:#9b3427}.full{width:100%}h2{font-size:18px;margin:0 0 12px}.field{margin:11px 0}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd6ce;border-radius:9px;padding:11px;background:white;color:var(--ink);font:15px system-ui}.field textarea{min-height:75px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.hint{font-size:12px;color:var(--muted);line-height:1.45}.hidden{display:none!important}.visit{margin:9px 0}.visit h3{margin:0;font-size:17px}.sub{color:var(--muted);font-size:13px;margin:3px 0 9px}.chips{display:flex;flex-wrap:wrap;gap:5px}.chip{background:#edf2ed;color:#315447;border-radius:30px;padding:5px 8px;font-size:12px}.visit p{font-size:14px;white-space:pre-wrap}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}.actions button{padding:8px 10px}.empty{text-align:center;padding:26px 10px;color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar button{flex:1}.required{color:#a13b2e}.photos{display:flex;gap:7px;overflow-x:auto;margin-top:9px}.photos img{width:112px;height:86px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}.maplink{display:inline-block;margin-top:9px;color:#17634e;font-size:13px;font-weight:650}.star{color:#b47a12}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+@media(max-width:450px){.two{grid-template-columns:1fr 1fr}.stat{padding:10px}.stat strong{font-size:20px}}
+</style></head>
 <body>
 <header><div class="wrap"><div class="brand">Your touring diary</div><h1>🚐 My Caravan Companion</h1><p>Remember the sites, pitches and reception that matter.</p></div></header>
 <main>
-<section class="stats">
- <div class="stat"><strong id="visitCount">0</strong><span>Visits logged</span></div>
- <div class="stat"><strong id="siteCount">0</strong><span>Different sites</span></div>
- <div class="stat"><strong id="avgRating">—</strong><span>Average rating</span></div>
-</section>
-<nav><button class="tab active" id="addTab">＋ Add a visit</button><button class="tab" id="listTab">My visits</button></nav>
+<section class="stats"><div class="stat"><strong id="visitCount">0</strong><span>Visits logged</span></div><div class="stat"><strong id="siteCount">0</strong><span>Different sites</span></div><div class="stat"><strong id="avgRating">—</strong><span>Average rating</span></div></section>
+<nav><button class="tab active" id="addTab">＋ Add visit</button><button class="tab" id="listTab">My visits</button><button class="tab" id="compareTab">Compare</button></nav>
 <section class="panel" id="formPanel">
 <h2 id="formTitle">Record a campsite visit</h2>
-<form id="visitForm">
-<input type="hidden" id="editId">
+<form id="visitForm"><input type="hidden" id="editId">
 <div class="field"><label>Caravan site name <span class="required">*</span></label><input id="site" required placeholder="e.g. Sandringham Camping"></div>
 <div class="field"><label>Town / location</label><input id="location" placeholder="e.g. Norfolk"></div>
-<div class="two">
- <div class="field"><label>Pitch number</label><input id="pitch" placeholder="e.g. 42"></div>
- <div class="field"><label>Pitch type</label><select id="pitchType"><option value="">Not recorded</option><option>Hardstanding</option><option>Grass</option><option>Fully serviced</option><option>Super pitch</option><option>Other</option></select></div>
-</div>
-<div class="two">
- <div class="field"><label>Arrival date</label><input id="arrival" type="date"></div>
- <div class="field"><label>Departure date</label><input id="departure" type="date"></div>
-</div>
-<hr style="border:0;border-top:1px solid var(--line);margin:8px 0 16px">
-<h2>TV & connectivity</h2>
-<div class="two">
- <div class="field"><label>TV / Freesat reception</label><select id="tv"><option>Not tested</option><option>Excellent</option><option>Good</option><option>Poor</option><option>No signal</option></select></div>
- <div class="field"><label>Site Wi-Fi</label><select id="wifi"><option>Not tested</option><option>Excellent</option><option>Good</option><option>Poor</option><option>Unavailable</option></select></div>
-</div>
-<div class="two">
- <div class="field"><label>Mobile network</label><select id="network"><option>EE</option><option>Three</option><option>Vodafone</option><option>O2</option><option>1p Mobile</option><option>Other</option></select></div>
- <div class="field"><label>Mobile signal</label><select id="mobile"><option>Not tested</option><option>Excellent 4G/5G</option><option>Good</option><option>Weak</option><option>No signal</option></select></div>
-</div>
+<div class="two"><div class="field"><label>Pitch number</label><input id="pitch" placeholder="e.g. 42"></div><div class="field"><label>Pitch type</label><select id="pitchType"><option value="">Not recorded</option><option>Hardstanding</option><option>Grass</option><option>Fully serviced</option><option>Super pitch</option><option>Other</option></select></div></div>
+<div class="two"><div class="field"><label>Arrival date</label><input id="arrival" type="date"></div><div class="field"><label>Departure date</label><input id="departure" type="date"></div></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:8px 0 15px"><h2>TV & connectivity</h2>
+<div class="two"><div class="field"><label>TV / Freesat reception</label><select id="tv"><option>Not tested</option><option>Excellent</option><option>Good</option><option>Poor</option><option>No signal</option></select></div><div class="field"><label>Site Wi-Fi</label><select id="wifi"><option>Not tested</option><option>Excellent</option><option>Good</option><option>Poor</option><option>Unavailable</option></select></div></div>
+<div class="two"><div class="field"><label>Mobile network</label><select id="network"><option>EE</option><option>Three</option><option>Vodafone</option><option>O2</option><option>1p Mobile</option><option>Other</option></select></div><div class="field"><label>Mobile signal</label><select id="mobile"><option>Not tested</option><option>Excellent 4G/5G</option><option>Good</option><option>Weak</option><option>No signal</option></select></div></div>
 <div class="field"><label>Speed test (download Mbps)</label><input id="speed" inputmode="decimal" placeholder="e.g. 65"></div>
-<hr style="border:0;border-top:1px solid var(--line);margin:8px 0 16px">
-<div class="two">
- <div class="field"><label>Overall rating</label><select id="rating"><option value="10">10 – Excellent</option><option value="9">9</option><option value="8">8</option><option value="7">7</option><option value="6">6</option><option value="5" selected>5 – Average</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1 – Poor</option></select></div>
- <div class="field"><label>Would you return?</label><select id="return"><option>Undecided</option><option>Yes</option><option>No</option></select></div>
-</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:8px 0 15px"><h2>Pitch photos & map</h2>
+<div class="field"><label>Add photos (up to 3 per visit)</label><input id="photos" type="file" accept="image/*" multiple><div class="hint">Photos are resized before saving to help keep storage small. They are included in your exported backup.</div><div id="photoPreview" class="photos"></div></div>
+<div class="field"><label>Location coordinates (optional)</label><div class="two"><input id="lat" inputmode="decimal" placeholder="Latitude"><input id="lng" inputmode="decimal" placeholder="Longitude"></div><button type="button" class="secondary full" id="locateBtn" style="margin-top:7px">◎ Use my current location</button><div class="hint">Only save your location while you are on the pitch. Your location is not sent to a server.</div></div>
+<div class="two"><div class="field"><label>Overall rating</label><select id="rating"><option value="10">10 – Excellent</option><option value="9">9</option><option value="8">8</option><option value="7">7</option><option value="6">6</option><option value="5" selected>5 – Average</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1 – Poor</option></select></div><div class="field"><label>Would you return?</label><select id="return"><option>Undecided</option><option>Yes</option><option>No</option></select></div></div>
 <div class="field"><label>Notes</label><textarea id="notes" placeholder="Fishing, facilities, noise, awning space, views, nearby places..."></textarea></div>
-<div class="toolbar"><button class="full" type="submit" id="saveBtn">Save visit</button><button class="secondary hidden" type="button" id="cancelEdit">Cancel</button></div>
-</form>
-</section>
-<section id="listPanel" class="hidden">
-<div class="panel">
- <div class="field" style="margin:0"><label>Search your visits</label><input id="search" placeholder="Search site, town or pitch..."></div>
-</div>
-<div id="visits"></div>
-</section>
-<section class="panel" style="margin-top:14px">
-<h2>Backup & restore</h2>
-<p class="hint">Your logbook is stored on this device. Export a backup regularly, then save the file in Google Drive. To move to another phone, download that backup and restore it here.</p>
-<div class="toolbar"><button id="exportBtn" class="secondary">⬇ Export backup</button><button id="importBtn" class="secondary">⬆ Restore backup</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div>
-<p class="hint" id="backupStatus" aria-live="polite"></p>
-</section>
+<div class="toolbar"><button class="full" type="submit" id="saveBtn">Save visit</button><button class="secondary hidden" type="button" id="cancelEdit">Cancel</button></div></form></section>
+<section id="listPanel" class="hidden"><div class="panel"><div class="field" style="margin:0"><label>Search visits</label><input id="search" placeholder="Search site, town or pitch..."></div><div class="field" style="margin:10px 0 0"><label><input type="checkbox" id="favOnly" style="width:auto"> Show favourites only</label></div></div><div id="visits"></div></section>
+<section id="comparePanel" class="hidden"><div class="panel"><h2>Reception comparison</h2><p class="hint">Compare the TV, Wi-Fi and mobile reception you recorded at different sites and pitches.</p><div id="comparison"></div></div></section>
+<section class="panel" style="margin-top:13px"><h2>Backup & restore</h2><p class="hint">Your logbook stays on this device. Export a backup regularly and upload it to Google Drive. Photos and favourites are included. To restore, download the JSON backup from Drive and select it below.</p><div class="toolbar"><button id="exportBtn" class="secondary">⬇ Export backup</button><button id="importBtn" class="secondary">⬆ Restore backup</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div><p class="hint" id="backupStatus" aria-live="polite"></p></section>
 <p class="footer">Private on this device · No subscription · No account required</p>
 </main>
 <script>
-const KEY='mcc_visits_v1';
-let records=load();
+const KEY='mcc_visits_v1';let records=load();let pendingPhotos=[];
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(records));renderStats();renderList()}
-const $=id=>document.getElementById(id);
-const fields=['site','location','pitch','pitchType','arrival','departure','tv','wifi','network','mobile','speed','rating','return','notes'];
-function value(id){return $(id).value}
-function showTab(which){$('formPanel').classList.toggle('hidden',which!=='add');$('listPanel').classList.toggle('hidden',which!=='list');$('addTab').classList.toggle('active',which==='add');$('listTab').classList.toggle('active',which==='list');if(which==='list')renderList()}
-$('addTab').onclick=()=>{resetForm();showTab('add')};$('listTab').onclick=()=>showTab('list');
-function resetForm(){ $('visitForm').reset();$('editId').value='';$('rating').value='5';$('formTitle').textContent='Record a campsite visit';$('saveBtn').textContent='Save visit';$('cancelEdit').classList.add('hidden')}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(records));renderStats();renderList();renderComparison()}catch(e){alert('Storage is full. Export a backup, then remove some large photos or old visits.');}}
+const $=id=>document.getElementById(id), fields=['site','location','pitch','pitchType','arrival','departure','tv','wifi','network','mobile','speed','lat','lng','rating','return','notes'];
+function val(id){return $(id).value}function showTab(which){$('formPanel').classList.toggle('hidden',which!=='add');$('listPanel').classList.toggle('hidden',which!=='list');$('comparePanel').classList.toggle('hidden',which!=='compare');['add','list','compare'].forEach(k=>$(k+'Tab').classList.toggle('active',k===which));if(which==='list')renderList();if(which==='compare')renderComparison()}
+$('addTab').onclick=()=>{resetForm();showTab('add')};$('listTab').onclick=()=>showTab('list');$('compareTab').onclick=()=>showTab('compare');
+function resetForm(){$('visitForm').reset();$('editId').value='';$('rating').value='5';$('formTitle').textContent='Record a campsite visit';$('saveBtn').textContent='Save visit';$('cancelEdit').classList.add('hidden');pendingPhotos=[];$('photoPreview').innerHTML=''}
 $('cancelEdit').onclick=resetForm;
-$('visitForm').onsubmit=e=>{e.preventDefault();let obj={};fields.forEach(f=>obj[f]=value(f));obj.id=$('editId').value||String(Date.now());let idx=records.findIndex(x=>x.id===obj.id);if(idx>=0)records[idx]=obj;else records.unshift(obj);persist();resetForm();showTab('list');$('backupStatus').textContent='Visit saved on this device.'};
-function renderStats(){ $('visitCount').textContent=records.length;$('siteCount').textContent=new Set(records.map(x=>x.site.toLowerCase().trim())).size;$('avgRating').textContent=records.length?(records.reduce((a,x)=>a+Number(x.rating||0),0)/records.length).toFixed(1):'—'}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderList(){let q=$('search').value.toLowerCase();let items=records.filter(x=>[x.site,x.location,x.pitch,x.notes].join(' ').toLowerCase().includes(q));$('visits').innerHTML=items.length?items.map(x=>`<article class="visit"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(x.site)}</h3><b style="color:#9a7022">${esc(x.rating)}/10 ★</b></div><div class="sub">${esc(x.location)}${x.pitch?' · Pitch '+esc(x.pitch):''}${x.pitchType?' · '+esc(x.pitchType):''}</div><div class="chips"><span class="chip">📺 TV: ${esc(x.tv)}</span><span class="chip">📶 ${esc(x.network)}: ${esc(x.mobile)}</span><span class="chip">📡 Wi-Fi: ${esc(x.wifi)}</span>${x.speed?`<span class="chip">${esc(x.speed)} Mbps</span>`:''}</div><div class="sub" style="margin-top:9px">${esc(x.arrival||'Date not set')}${x.departure?' – '+esc(x.departure):''} · Return: ${esc(x.return)}</div>${x.notes?`<p>${esc(x.notes)}</p>`:''}<div class="actions"><button class="secondary" onclick="editRecord('${x.id}')">Edit</button><button class="danger" onclick="deleteRecord('${x.id}')">Delete</button></div></article>`).join(''):'<div class="panel empty">No visits found yet. Add your first campsite above.</div>'}
-$('search').oninput=renderList;
-window.editRecord=id=>{let x=records.find(r=>r.id===id);if(!x)return;fields.forEach(f=>$(f).value=x[f]??'');$('editId').value=x.id;$('formTitle').textContent='Edit campsite visit';$('saveBtn').textContent='Update visit';$('cancelEdit').classList.remove('hidden');showTab('add');window.scrollTo({top:0,behavior:'smooth'})};
+function readFile(file){return new Promise((resolve,reject)=>{let img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{let scale=Math.min(1,1000/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);resolve(canvas.toDataURL('image/jpeg',.68))};img.onerror=reject;img.src=url})}
+$('photos').onchange=async e=>{let files=[...e.target.files].slice(0,3);try{pendingPhotos=await Promise.all(files.map(readFile));$('photoPreview').innerHTML=pendingPhotos.map(src=>`<img src="${src}" alt="Pitch photo preview">`).join('')}catch(err){alert('Could not load one of those photos.')}};
+$('locateBtn').onclick=()=>{if(!navigator.geolocation){alert('Location is not available in this browser.');return}navigator.geolocation.getCurrentPosition(pos=>{$('lat').value=pos.coords.latitude.toFixed(6);$('lng').value=pos.coords.longitude.toFixed(6)},()=>alert('Could not get your location. Check Chrome location permission and try again.'),{enableHighAccuracy:true,timeout:15000})};
+$('visitForm').onsubmit=e=>{e.preventDefault();let obj={};fields.forEach(f=>obj[f]=val(f));obj.id=$('editId').value||String(Date.now());let old=records.find(x=>x.id===obj.id);obj.photos=pendingPhotos.length?pendingPhotos:(old?.photos||[]);obj.favorite=old?.favorite||false;let idx=records.findIndex(x=>x.id===obj.id);if(idx>=0)records[idx]=obj;else records.unshift(obj);persist();resetForm();showTab('list');$('backupStatus').textContent='Visit saved on this device.'};
+function renderStats(){$('visitCount').textContent=records.length;$('siteCount').textContent=new Set(records.map(x=>(x.site||'').toLowerCase().trim())).size;$('avgRating').textContent=records.length?(records.reduce((a,x)=>a+Number(x.rating||0),0)/records.length).toFixed(1):'—'}
+function mapUrl(x){if(x.lat&&x.lng)return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.lat+','+x.lng)}`;return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((x.site||'')+' '+(x.location||''))}`}
+function renderList(){let q=$('search').value.toLowerCase(),fav=$('favOnly').checked;let items=records.filter(x=>[x.site,x.location,x.pitch,x.notes].join(' ').toLowerCase().includes(q)&&(!fav||x.favorite));$('visits').innerHTML=items.length?items.map(x=>`<article class="visit"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(x.site)}</h3><b class="star">${esc(x.rating)}/10 ★</b></div><div class="sub">${esc(x.location)}${x.pitch?' · Pitch '+esc(x.pitch):''}${x.pitchType?' · '+esc(x.pitchType):''}</div><div class="chips"><span class="chip">📺 TV: ${esc(x.tv)}</span><span class="chip">📶 ${esc(x.network)}: ${esc(x.mobile)}</span><span class="chip">📡 Wi-Fi: ${esc(x.wifi)}</span>${x.speed?`<span class="chip">${esc(x.speed)} Mbps</span>`:''}</div>${x.photos?.length?`<div class="photos">${x.photos.map(src=>`<img src="${src}" alt="Photo of ${esc(x.site)} pitch" loading="lazy">`).join('')}</div>`:''}<div class="sub" style="margin-top:9px">${esc(x.arrival||'Date not set')}${x.departure?' – '+esc(x.departure):''} · Return: ${esc(x.return)}</div>${x.notes?`<p>${esc(x.notes)}</p>`:''}<a class="maplink" href="${mapUrl(x)}" target="_blank" rel="noopener">📍 Open site / pitch in Google Maps</a><div class="actions"><button class="secondary" onclick="editRecord('${x.id}')">Edit</button><button class="secondary" onclick="toggleFav('${x.id}')">${x.favorite?'★ Remove favourite':'☆ Make favourite'}</button><button class="danger" onclick="deleteRecord('${x.id}')">Delete</button></div></article>`).join(''):'<div class="panel empty">No visits found. Add your first campsite above.</div>'}
+$('search').oninput=renderList;$('favOnly').onchange=renderList;
+window.editRecord=id=>{let x=records.find(r=>r.id===id);if(!x)return;fields.forEach(f=>$(f).value=x[f]??'');$('editId').value=x.id;pendingPhotos=x.photos||[];$('photoPreview').innerHTML=pendingPhotos.map(src=>`<img src="${src}" alt="Saved pitch photo">`).join('');$('formTitle').textContent='Edit campsite visit';$('saveBtn').textContent='Update visit';$('cancelEdit').classList.remove('hidden');showTab('add');window.scrollTo({top:0,behavior:'smooth'})};
+window.toggleFav=id=>{let x=records.find(r=>r.id===id);if(x){x.favorite=!x.favorite;persist()}};
 window.deleteRecord=id=>{if(confirm('Delete this visit from your logbook?')){records=records.filter(x=>x.id!==id);persist()}};
-$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({app:'My Caravan Companion',version:1,exported:new Date().toISOString(),records},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-caravan-companion-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);$('backupStatus').textContent='Backup downloaded. Save it to Google Drive.'};
-$('importBtn').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data.records))throw Error();if(!confirm('Restore this backup? It will replace the visits currently on this device.'))return;records=data.records;persist();$('backupStatus').textContent='Backup restored successfully.'}catch(err){alert('That file does not look like a valid Caravan Companion backup.')}e.target.value=''};
-renderStats();renderList();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script>
-</body></html>
+function renderComparison(){let el=$('comparison');if(!records.length){el.innerHTML='<div class="empty">Log a visit to start comparing reception.</div>';return}el.innerHTML=records.map(x=>`<div class="visit"><b>${esc(x.site)}${x.pitch?' · Pitch '+esc(x.pitch):''}</b><div class="chips" style="margin-top:8px"><span class="chip">TV: ${esc(x.tv)}</span><span class="chip">${esc(x.network)}: ${esc(x.mobile)}</span><span class="chip">Wi-Fi: ${esc(x.wifi)}</span>${x.speed?`<span class="chip">${esc(x.speed)} Mbps</span>`:''}</div></div>`).join('')}
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({app:'My Caravan Companion',version:2,exported:new Date().toISOString(),records},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-caravan-companion-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);$('backupStatus').textContent='Backup downloaded. Upload this file to Google Drive.'};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data.records))throw Error();if(!confirm('Restore this backup? It will replace visits currently on this device.'))return;records=data.records;persist();$('backupStatus').textContent='Backup restored successfully.'}catch(err){alert('That file is not a valid Caravan Companion backup.')}e.target.value=''};
+renderStats();renderList();renderComparison();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
